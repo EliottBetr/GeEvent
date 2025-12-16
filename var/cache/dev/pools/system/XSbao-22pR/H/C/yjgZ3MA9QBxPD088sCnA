@@ -1,0 +1,3 @@
+<?php //c44ee962b1fab884b92e20f36b0e576a
+
+return [PHP_INT_MAX, 'default_cover.png'];

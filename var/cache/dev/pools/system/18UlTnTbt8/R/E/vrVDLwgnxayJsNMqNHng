@@ -1,0 +1,49 @@
+<?php //easyadmin.routes.fqcn_to_route
+
+return [PHP_INT_MAX, [
+    'App\\Controller\\Admin\\DashboardController' => [
+        '' => [
+            '' => 'admin',
+        ],
+        'App\\Controller\\Admin\\AnnoncesCrudController' => [
+            'index' => 'admin_annonces_index',
+            'new' => 'admin_annonces_new',
+            'batchDelete' => 'admin_annonces_batch_delete',
+            'autocomplete' => 'admin_annonces_autocomplete',
+            'renderFilters' => 'admin_annonces_render_filters',
+            'edit' => 'admin_annonces_edit',
+            'delete' => 'admin_annonces_delete',
+            'detail' => 'admin_annonces_detail',
+        ],
+        'App\\Controller\\Admin\\EventsCrudController' => [
+            'index' => 'admin_events_index',
+            'new' => 'admin_events_new',
+            'batchDelete' => 'admin_events_batch_delete',
+            'autocomplete' => 'admin_events_autocomplete',
+            'renderFilters' => 'admin_events_render_filters',
+            'edit' => 'admin_events_edit',
+            'delete' => 'admin_events_delete',
+            'detail' => 'admin_events_detail',
+        ],
+        'App\\Controller\\Admin\\SponsorsCrudController' => [
+            'index' => 'admin_sponsors_index',
+            'new' => 'admin_sponsors_new',
+            'batchDelete' => 'admin_sponsors_batch_delete',
+            'autocomplete' => 'admin_sponsors_autocomplete',
+            'renderFilters' => 'admin_sponsors_render_filters',
+            'edit' => 'admin_sponsors_edit',
+            'delete' => 'admin_sponsors_delete',
+            'detail' => 'admin_sponsors_detail',
+        ],
+        'App\\Controller\\Admin\\UserCrudController' => [
+            'index' => 'admin_user_index',
+            'new' => 'admin_user_new',
+            'batchDelete' => 'admin_user_batch_delete',
+            'autocomplete' => 'admin_user_autocomplete',
+            'renderFilters' => 'admin_user_render_filters',
+            'edit' => 'admin_user_edit',
+            'delete' => 'admin_user_delete',
+            'detail' => 'admin_user_detail',
+        ],
+    ],
+]];

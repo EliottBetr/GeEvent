@@ -1,0 +1,3 @@
+<?php //d0be6a876d14b5357d8f4f19ceb8568f
+
+return [PHP_INT_MAX, 'ajax_searchbar.js'];

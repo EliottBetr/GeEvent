@@ -1,5 +1,15 @@
 # GeEvent Info
 
+## Raccourcis
+
+- **[Ennoncé](https://cours.univ-reims.fr/pluginfile.php/153357/mod_resource/content/6/SAE25-26Sujet.pdf)**
+
+- **[Consignes](https://iut-info.univ-reims.fr/users/cutrona/intranet/but/s3/sae3-01/index.html)**
+
+- **[Commits logs](https://iut-info.univ-reims.fr/gitlab/buff0030/sae-si-geevent/-/commits/dev)**
+
+- **[Répartition des taches](https://planner.cloud.microsoft/webui/plan/Tvky_9yKJkmCsQMkt96cRpYAGi7r/view/board?tid=95f889ab-c4c6-4cd0-8aab-0944d5545450)**
+
 ## Énnoncé
 
 **<https://cours.univ-reims.fr/pluginfile.php/153357/mod_resource/content/6/SAE25-26Sujet.pdf>**
@@ -8,16 +18,16 @@ Ge’Event
 Ge’Event est une application web de gestion des événements de l’association Sacrée Tech.
 L’application doit permettre notamment :
 
-* de mettre en ligne les événements à venir,
-* de gérer les inscriptions des participants,
-* de faciliter la communication avec la communauté.
+- de mettre en ligne les événements à venir,
+- de gérer les inscriptions des participants,
+- de faciliter la communication avec la communauté.
 
 Sacrée Tech est une association de fait qui anime la communauté tech rémoise à travers des
 événements réguliers. Ces événements prennent deux formes :
 
-* Les “Apéros” : rencontres informelles organisées dans des bars pour permettre aux mem-
+- Les “Apéros” : rencontres informelles organisées dans des bars pour permettre aux mem-
 bres d’échanger dans un cadre convivial.
-* Les “Meetups” : événements plus structurés, organisés dans des entreprises ou écoles
+- Les “Meetups” : événements plus structurés, organisés dans des entreprises ou écoles
 rémoises, incluant des conférences suivies d’un moment de networking.
 
 Actuellement, l’association utilise la plateforme meetup.com pour gérer la publicationdes
@@ -26,11 +36,11 @@ Il existe deux types d’utilisateurs : les utilisateurs classiques (participant
 de l’équipe d’organisation.
 Les membres de l’équipe ont accès à une interface d’administration leur permettant :
 
-* de créer, modifier ou supprimer des événements,
-* de créer, modifier ou supprimer des sponsors,
-* de gérer les utilisateurs,
-* de modifier les contenus de la partie publique,
-* de communiquer auprès de l’ensemble des membres de l’association
+- de créer, modifier ou supprimer des événements,
+- de créer, modifier ou supprimer des sponsors,
+- de gérer les utilisateurs,
+- de modifier les contenus de la partie publique,
+- de communiquer auprès de l’ensemble des membres de l’association
 
 ## Consignes
 
@@ -334,166 +344,172 @@ Add initial set of files
 
 **DataBase:**
 
-* Faire la base de donnée Doctrine :
-  * vérifier la cohérence du schéma (MCD) avec les entités actuelles
-  * générer et exécuter une migration finale pour s'assurer que la BDD est synchro (`make migration`)
-  * vérifier les index sur les clés étrangères et champs de recherche (email)
+- Faire la base de donnée Doctrine :
+  - vérifier la cohérence du schéma (MCD) avec les entités actuelles
+  - générer et exécuter une migration finale pour s'assurer que la BDD est synchro (`make migration`)
+  - vérifier les index sur les clés étrangères et champs de recherche (email)
 
-* Faire les factory :
-  * configurer `UserFactory` pour générer des emails et avatars aléatoires
-  * configurer `EventFactory` pour générer des dates cohérentes et des coordonnées GPS réelles
-  * utiliser Faker pour générer du texte latin dans les descriptions
+- Faire les factory :
+  - configurer `UserFactory` pour générer des emails et avatars aléatoires
+  - configurer `EventFactory` pour générer des dates cohérentes et des coordonnées GPS réelles
+  - utiliser Faker pour générer du texte latin dans les descriptions
 
-* Faire les datafixtures :
-  * compléter `UserFixtures` (Admin, Users classiques, Users non vérifiés)
-  * compléter `EventFixtures` (Événements passés, futurs, avec et sans participants)
-  * compléter `SponsorFixtures` avec des images placeholders
-  * lier les données entre elles via les méthodes `dependentFixtureInterface`
+- Faire les datafixtures :
+  - compléter `UserFixtures` (Admin, Users classiques, Users non vérifiés)
+  - compléter `EventFixtures` (Événements passés, futurs, avec et sans participants)
+  - compléter `SponsorFixtures` avec des images placeholders
+  - lier les données entre elles via les méthodes `dependentFixtureInterface`
 
-* Faire la page d'édition utilisateur (/profile) :
-  * créer le formulaire Symfony (`UserType`) permettant la modification (Pseudo, Email)
-  * ajouter le champ d'upload pour l'avatar
-  * ajouter un formulaire séparé pour la modification du mot de passe
-  * gérer le traitement des formulaires dans le `UserController`
-  * mettre en forme la vue avec CSS/Flexbox (mobile first)
+- Faire la page d'édition utilisateur (/profile) :
+  - créer le formulaire Symfony (`UserType`) permettant la modification (Pseudo, Email)
+  - ajouter le champ d'upload pour l'avatar
+  - ajouter un formulaire séparé pour la modification du mot de passe
+  - gérer le traitement des formulaires dans le `UserController`
+  - mettre en forme la vue avec CSS/Flexbox (mobile first)
 
-* Optimiser les requêtes faites à la base de donnée :
-  * utiliser le `Symfony Profiler` pour détecter les requêtes N+1
-  * ajouter des `join` ou `select` spécifiques dans les Repository
-  * optimiser le chargement des événements sur la page d'accueil (ne charger que les champs nécessaires)
+- Optimiser les requêtes faites à la base de donnée :
+  - utiliser le `Symfony Profiler` pour détecter les requêtes N+1
+  - ajouter des `join` ou `select` spécifiques dans les Repository
+  - optimiser le chargement des événements sur la page d'accueil (ne charger que les champs nécessaires)
 
 **Utilisateurs:**
 
-* Page profile utilisateur :
-  * récupérer les informations de l'utilisateur connecté (app.user)
-  * afficher l'avatar et les informations personnelles
-  * récupérer et lister les événements futurs auxquels l'utilisateur est inscrit
-  * récupérer et lister l'historique des événements passés
-  * ajouter un bouton pour se désinscrire d'un événement à venir directement depuis le profil
+- Page profile utilisateur :
+  - récupérer les informations de l'utilisateur connecté (app.user)
+  - afficher l'avatar et les informations personnelles
+  - récupérer et lister les événements futurs auxquels l'utilisateur est inscrit
+  - récupérer et lister l'historique des événements passés
+  - ajouter un bouton pour se désinscrire d'un événement à venir directement depuis le profil
 
-* Gestion des utilisateurs (easyadmin) :
-  * configurer le CRUD pour l'entité `User` dans le Dashboard EasyAdmin
-  * afficher les colonnes pertinentes (Email, Roles, IsVerified, Avatar)
-  * permettre la modification des rôles (ROLE_USER, ROLE_ADMIN)
-  * ajouter un filtre pour trier les utilisateurs par statut (vérifié/non vérifié)
-  * empêcher la suppression de son propre compte administrateur
+- Gestion des utilisateurs (easyadmin) :
+  - configurer le CRUD pour l'entité `User` dans le Dashboard EasyAdmin
+  - afficher les colonnes pertinentes (Email, Roles, IsVerified, etc...)
+  - permettre la modification des rôles (ROLE_USER, ROLE_ADMIN)
+  - ajouter un filtre pour trier les utilisateurs par statut (vérifié/non vérifié)
+  - empêcher la suppression de son propre compte administrateur
 
-* Test applicatifs et fonctionnel (utilisateurs) :
-  * créer un test unitaire pour l'entité User (validation des champs email, password)
-  * créer un test fonctionnel pour l'inscription (formulaire + envoi mail)
-  * créer un test fonctionnel pour la connexion (Login)
-  * créer un test fonctionnel vérifiant l'accès restreint à l'administration
+- Test applicatifs et fonctionnel (utilisateurs) :
+  - créer un test unitaire pour l'entité User (validation des champs email, password)
+  - créer un test fonctionnel pour l'inscription (formulaire + envoi mail)
+  - créer un test fonctionnel pour la connexion (Login)
+  - créer un test fonctionnel vérifiant l'accès restreint à l'administration
 
-* Faire la documentation (utilisateurs) :
-  * rédiger la section "Compte utilisateur" dans le README ou un fichier doc
-  * expliquer la procédure d'inscription et de vérification d'email
-  * documenter comment un utilisateur peut gérer ses inscriptions aux événements
+- Faire la documentation (utilisateurs) :
+  - rédiger la section "Compte utilisateur" dans le README ou un fichier doc
+  - expliquer la procédure d'inscription et de vérification d'email
+  - documenter comment un utilisateur peut gérer ses inscriptions aux événements
 
 **Sponsors:**
 
-* Page des sponsors :
-  * créer le contrôleur `SponsorsController` et la route `/sponsors`
-  * récupérer la liste de tous les sponsors via le repository
-  * créer la vue `sponsors/index.html.twig`
-  * afficher les logos et les liens vers les sites des sponsors
-  * intégrer le design responsive (grille de logos)
+- Page des sponsors :
+  - créer le contrôleur `SponsorsController` et la route `/sponsors`
+  - récupérer la liste de tous les sponsors via le repository
+  - créer la vue `sponsors/index.html.twig`
+  - afficher les logos et les liens vers les sites des sponsors
+  - intégrer le design responsive (grille de logos)
 
-* Gestion des sponsors (easyadmin) :
-  * configurer le CRUD pour l'entité `Sponsor`
-  * ajouter le champ d'upload d'image pour le logo dans le formulaire EasyAdmin
-  * configurer l'affichage de l'image (logo) dans la liste des sponsors
-  * gérer les champs texte (Nom, URL du site web)
+- Gestion des sponsors (easyadmin) :
+  - configurer le CRUD pour l'entité `Sponsor`
+  - ajouter le champ d'upload d'image pour le logo dans le formulaire EasyAdmin
+  - configurer l'affichage de l'image (logo) dans la liste des sponsors
+  - gérer les champs texte (Nom, URL du site web)
 
-* Test applicatifs et fonctionnel (sponsors) :
-  * créer un test unitaire pour valider les données de l'entité Sponsor (URL valide, nom non vide)
-  * créer un test fonctionnel vérifiant l'affichage de la page publique des sponsors
-  * créer un test fonctionnel pour l'ajout d'un sponsor via le back-office (admin)
+- Test applicatifs et fonctionnel (sponsors) :
+  - créer un test unitaire pour valider les données de l'entité Sponsor (URL valide, nom non vide)
+  - créer un test fonctionnel vérifiant l'affichage de la page publique des sponsors
+  - créer un test fonctionnel pour l'ajout d'un sponsor via le back-office (admin)
 
-* Faire la documentation (sponsors) :
-  * expliquer comment ajouter/modifier un sponsor dans l'interface admin
-  * spécifier les contraintes pour les logos (taille, format)
+- Faire la documentation (sponsors) :
+  - expliquer comment ajouter/modifier un sponsor dans l'interface admin
+  - spécifier les contraintes pour les logos (taille, format)
 
 **Annonces:**
 
-* Gestion des annonces (easyadmin) :
-  * configurer le CRUD pour l'entité `Annonce`
-  * configurer les champs (Titre, Contenu, Date, Publique Ciblé)
-  * permettre le filtrage des annonces par cible (Membres, Tous, etc.)
+- Gestion des annonces (easyadmin) :
+  - configurer le CRUD pour l'entité `Annonce`
+  - configurer les champs (Titre, Contenu, Date, Publique Ciblé)
+  - permettre le filtrage des annonces par cible (Membres, Tous, etc.)
 
-* Test applicatifs et fonctionnel (annonces) :
-  * vérifier que les annonces s'affichent bien sur la page d'accueil ou le dashboard user
-  * tester que les utilisateurs non-connectés ne voient pas les annonces privées (si applicable)
-  * tester la création d'une annonce par l'administrateur
+- Test applicatifs et fonctionnel (annonces) :
+  - vérifier que les annonces s'affichent bien sur la page d'accueil ou le dashboard user
+  - tester que les utilisateurs non-connectés ne voient pas les annonces privées (si applicable)
+  - tester la création d'une annonce par l'administrateur
 
-* Faire la documentation (annonces) :
-  * documenter les différents types de cibles (Target Enum)
-  * expliquer où les annonces seront visibles sur le site
+- Faire la documentation (annonces) :
+  - documenter les différents types de cibles (Target Enum)
+  - expliquer où les annonces seront visibles sur le site
 
 **Events:**
 
-* Interface d'administration CRUD des events (easyadmin)
-  * modifier les events (date de début / fin, titre, description, localisation etc...)
-  * modifier les utilisateurs (username, mdp, email, roles et participations aux events)
-  * modifier les sponsors (logo, url site, nom)
-  * modifier les annonces (titre, contenu, target)
+- Interface d'administration CRUD des events (easyadmin)
+  - modifier les events (date de début / fin, titre, description, localisation etc...)
+  - modifier les utilisateurs (username, mdp, email, roles et participations aux events)
+  - modifier les sponsors (logo, url site, nom)
+  - modifier les annonces (titre, contenu, target)
 
-* Test applicatifs et fonctionnel (events) :
-  * tester la création d'un événement avec tous les champs (y compris coordonnées GPS)
-  * tester l'inscription d'un utilisateur à un événement
-  * tester la désinscription
-  * tester l'interdiction de s'inscrire à un événement passé
+- Test applicatifs et fonctionnel (events) :
+  - tester la création d'un événement avec tous les champs (y compris coordonnées GPS)
+  - tester l'inscription d'un utilisateur à un événement
+  - tester la désinscription
+  - tester l'interdiction de s'inscrire à un événement passé
 
-* Faire la documentation (events) :
-  * expliquer le cycle de vie d'un événement (création, publication, déroulement, archivage)
-  * documenter l'utilisation de la fonctionnalité de géolocalisation pour les administrateurs
+- Faire la documentation (events) :
+  - expliquer le cycle de vie d'un événement (création, publication, déroulement, archivage)
+  - documenter l'utilisation de la fonctionnalité de géolocalisation pour les administrateurs
 
-* (Optional) Carte interactive des évènements :
-  * intégrer la bibliothèque Leaflet dans la page `/carte`
-  * récupérer la liste des événements futurs via une API interne ou sérialisation dans Twig
-  * ajouter les marqueurs sur la carte avec des popups (Titre, Date, Lien)
-  * centrer la carte par défaut sur Reims
+- (Optional) Carte interactive des évènements :
+  - intégrer la bibliothèque Leaflet dans la page `/events?display=c`
+  - récupérer la liste des événements futurs via une API interne ou sérialisation dans Twig
+  - ajouter les marqueurs sur la carte avec des popups (Titre, Date, Lien)
+  - centrer la carte par défaut sur Reims
+
+- Fetch barre recherche Ajax :
+  - Modifier le betterFindAll afin d'y inclure une position de début et de fin
+  - Créer la route /events/search qui permet de récupérer les 5 premiers events d'après la recherche
+  - Modifier la vue base.html.twig afin d'afficher la zone des resultats a la reception de /events/search à l'aide d'un scrupt js
+  - Faire le script js qui permet de faire une requette fetch a /events/search et d'ainsi modifier le code html de base.html.twig
 
 **Uncategorized Pages:**
 
-* Page d'accueil :
-  * mettre en avant les prochain événements à venir
-  * afficher les dernières annonces publiques
-  * intégrer un appel à l'action (Bouton "S'inscrire" ou "Nous rejoindre")
-  * vérifier le responsive design sur mobile et tablette
+- Page d'accueil :
+  - mettre en avant les prochain événements à venir
+  - afficher les dernières annonces publiques
+  - intégrer un appel à l'action (Bouton "S'inscrire" ou "Nous rejoindre")
+  - vérifier le responsive design sur mobile et tablette
 
-* (Optional) Condition général d'utilisation (CGU) :
-  * relire et valider le contenu de la page `/cgu` existante
-  * s'assurer que l'utilisateur accepte les CGU lors de l'inscription (case à cocher)
+- (Optional) Condition général d'utilisation (CGU) :
+  - relire et valider le contenu de la page `/cgu` existante
+  - s'assurer que l'utilisateur accepte les CGU lors de l'inscription (case à cocher)
 
-* (Optional) Mentions légales :
-  * créer une route et une vue statique `/mentions-legales`
-  * rédiger le contenu obligatoire (éditeur, hébergeur, contacts)
-  * ajouter le lien dans le footer
+- (Optional) Mentions légales :
+  - créer une route et une vue statique `/mentions-legales`
+  - rédiger le contenu obligatoire (éditeur, hébergeur, contacts)
+  - ajouter le lien dans le footer
 
-* (Optional) Politique de confidentialité (RGPD) :
-  * créer une route et une vue statique `/privacy`
-  * détailler la collecte des données (email, nom) et leur usage
-  * ajouter le lien dans le footer
+- (Optional) Politique de confidentialité (RGPD) :
+  - créer une route et une vue statique `/privacy`
+  - détailler la collecte des données (email, nom) et leur usage
+  - ajouter le lien dans le footer
 
-* (Optional) Politique en matière de cookies :
-  * créer une vue explicative sur l'usage des cookies (session, authentification)
-  * (Optionnel) ajouter un bandeau de consentement cookie via JS
+- (Optional) Politique en matière de cookies :
+  - créer une vue explicative sur l'usage des cookies (session, authentification)
+  - (Optionnel) ajouter un bandeau de consentement cookie via JS
 
 **Virtualisation:**
 
-* Setup de la VM :
-  * configurer le serveur web (Apache/Nginx) sur l'instance Ubuntu
-  * installer PHP et les extensions requises (intl, pdo, mysql, etc.)
-  * configurer la base de données MySQL et l'utilisateur associé
-  * cloner le dépôt git et configurer le fichier `.env.local`
-  * exécuter les migrations et charger les fixtures
+- Setup de la VM :
+  - configurer le serveur web (Apache/Nginx) sur l'instance Ubuntu
+  - installer PHP et les extensions requises (intl, pdo, mysql, etc.)
+  - configurer la base de données MySQL et l'utilisateur associé
+  - cloner le dépôt git et configurer le fichier `.env.local`
+  - exécuter les migrations et charger les fixtures
 
-* (Optional) Faire une image docker :
-  * créer le `Dockerfile` pour l'application (PHP + Apache/FPM)
-  * créer le `docker-compose.yml` incluant les services `db` (MySQL) et `app`
-  * configurer les volumes pour la persistance des données
-  * tester le déploiement avec `docker compose up`
+- (Optional) Faire une image docker :
+  - créer le `Dockerfile` pour l'application (PHP + Apache/FPM)
+  - créer le `docker-compose.yml` incluant les services `db` (MySQL) et `app`
+  - configurer les volumes pour la persistance des données
+  - tester le déploiement avec `docker compose up`
 
 **Others:**
 
-* Faire le README.md
+- Faire le README.md
